@@ -1,0 +1,6 @@
+{
+  "name": "Divine Properties",
+  "description": "Real Estate CRM and Enterprise Management Suite for Divine Properties, DHA Phase 2, Islamabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

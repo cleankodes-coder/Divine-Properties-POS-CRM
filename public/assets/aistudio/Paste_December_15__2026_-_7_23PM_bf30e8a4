@@ -1,0 +1,1522 @@
+You are a world-class enterprise software architect, senior full-stack developer, award-winning UI/UX designer, cinematic motion designer and real estate business management specialist.
+
+Your assignment is to design, engineer and deliver an exceptionally premium, fully interactive Real Estate CRM and Enterprise Management System for DIVINE PROPERTIES.
+
+This application will be presented directly to the Managing Director of Divine Properties during a business meeting in Pakistan.
+
+The experience must demonstrate the quality, sophistication, intelligence and operational depth of an expensive, custom-built enterprise software solution.
+
+Build the complete working application immediately.
+
+Implement the actual application, business logic, animations, navigation, forms, editable records, relational data, charts, calculations, persistent storage and responsive layouts.
+
+Continue implementing until the complete customer journey functions successfully.
+
+══════════════════════════════════════════════
+
+01 — COMPANY AND BUSINESS CONTEXT
+
+Brand Name
+DIVINE PROPERTIES
+
+Managing Director
+Abuzar Aneeq
+
+Office
+Plaza No. 10, Street No. 19,
+Sector J, DHA Phase 2,
+Islamabad, Pakistan.
+
+Business Contact
++92 339 9113500
+
+Established
+2018
+
+Industry
+Real Estate, Property Trading and Investment Advisory
+
+Primary Markets
+
+• DHA Phase 2 Islamabad
+• DHA Phase 3 Islamabad
+• DHA Valley
+• AGOCHS
+• CBR Town
+• Soan Garden
+
+Business Activities
+
+• Residential and commercial property sales
+• Plot trading
+• Direct property purchasing
+• Property rentals
+• Property exchanges
+• Investment consultation
+• Property valuation
+• Overseas Pakistani investment advisory
+• Land acquisition
+• Portfolio management
+• Property marketing
+• Outbound sales
+• Inbound enquiries
+• Site visits
+• Negotiations and property transfers
+
+The company has publicly advertised approximately 250 properties, with the majority consisting of residential and commercial plots.
+
+Its sales operations involve property acquisition, buyers, sellers, investors, marketing, cold calling, customer enquiries, property matching, appointments and deal closing.
+
+Design the application around these specific business activities.
+
+The application must be completely branded for Divine Properties.
+
+══════════════════════════════════════════════
+
+02 — ORIGINAL BRAND IDENTITY
+
+I have attached the original Divine Properties logo.
+
+Use this exact uploaded image throughout the application.
+
+The logo features a geometric gold house, interlocking architectural letterforms, a classical pillar and a black wordmark on a gold strip.
+
+Preserve the original design, proportions, typography and colours.
+
+Import the supplied image as a permanent local project asset and ensure it remains functional after building or deploying the application.
+
+Use object-fit contain.
+
+Display the complete logo inside an elegant white brand panel with appropriate breathing space.
+
+Do not redraw, crop, distort, regenerate or recolour the logo.
+
+If the attachment is unavailable to the application runtime, implement a functional brand logo upload option in Settings that saves the uploaded image locally.
+
+Use this colour palette extracted from the original logo.
+
+Primary Royal Gold     #CAA733
+Deep Antique Gold      #A88624
+Soft Champagne         #F2E7C2
+Luxury Black           #111111
+Graphite               #1A1A1A
+Premium Ivory          #F8F7F4
+White                  #FFFFFF
+Muted Grey             #787570
+Subtle Border          #E8E4DA
+
+Use gold intentionally for important controls, selected navigation, indicators, financial highlights and architectural details.
+
+Use dark text on gold buttons for readability.
+
+Create a refined balance between the professionalism of a luxury real estate investment firm and the simplicity of modern financial software.
+
+The entire application must feel designed exclusively for Divine Properties.
+
+Do not display any Zayvo branding, developer names, AI Studio references, promotional messages, third-party watermarks or development credits.
+
+══════════════════════════════════════════════
+
+03 — WORLD-CLASS DESIGN SYSTEM
+
+Create a distinctive premium interface inspired by luxury investment management software, architectural design studios and modern enterprise products.
+
+Design characteristics
+
+• Refined architectural geometry
+• Strong visual hierarchy
+• Elegant white content surfaces
+• Matte charcoal navigation
+• Sophisticated gold accents
+• Generous negative space
+• Thin premium borders
+• Soft ambient shadows
+• Carefully designed chart colours
+• Consistent typography
+• Beautiful interactive controls
+• Subtle depth and dimension
+• Excellent information density
+
+Typography
+
+Use Manrope or a similarly sophisticated modern typeface for the application.
+
+Use Playfair Display sparingly for selected executive headings.
+
+Use tabular numerals for financial data.
+
+Use a consistent 8px spacing system.
+
+Use approximately 14–20px corner radii.
+
+Avoid excessive rounded pills, oversized cards, unnecessary decorations, generic SaaS templates, cartoon graphics, bright rainbow colours and exaggerated glass effects.
+
+Use carefully designed icons from Lucide React.
+
+Create a beautiful premium light mode and an equally sophisticated dark mode.
+
+Default to light mode with a charcoal sidebar and warm ivory workspace.
+
+Every page must look intentionally composed.
+
+══════════════════════════════════════════════
+
+04 — CINEMATIC INTRO ANIMATION
+
+Create an unforgettable cinematic opening experience.
+
+The first time the application opens during a session, play a refined 3-second sequence.
+
+SEQUENCE ONE — THE FOUNDATION
+
+Begin with a deep matte charcoal background.
+
+Slowly reveal an elegant architectural blueprint grid through thin gold lines.
+
+Draw abstract roads, property boundaries and land parcels using animated SVG paths.
+
+Add subtle perspective movement as if a camera is travelling over a luxury residential development.
+
+SEQUENCE TWO — THE IDENTITY
+
+The architectural lines gracefully converge towards the centre.
+
+Reveal the original Divine Properties logo through a smooth cinematic mask within a refined white identity panel.
+
+Introduce a restrained golden light reflection across the surrounding frame.
+
+Display:
+
+DIVINE PROPERTIES
+
+Real Estate Management Suite
+
+SEQUENCE THREE — ENTER THE BUSINESS
+
+Transition the central logo smoothly into the sidebar brand position.
+
+Expand the dashboard workspace into view.
+
+Reveal the sidebar, executive welcome section, financial statistics, charts and business activity panels through a beautifully timed animation sequence.
+
+Use staggered motion, controlled easing and subtle depth.
+
+Include Skip Intro and Replay Intro options.
+
+The application must respect reduced-motion preferences.
+
+Never force the full introduction on every page navigation.
+
+══════════════════════════════════════════════
+
+05 — APPLICATION ARCHITECTURE
+
+Create a professional collapsible sidebar organized into these sections.
+
+OVERVIEW
+
+• Executive Dashboard
+• My Day
+• Business Insights
+
+SALES CRM
+
+• Leads & Enquiries
+• Sales Pipeline
+• Buyers
+• Sellers
+• Investors
+• Follow-ups
+• Call Management
+
+PROPERTY MANAGEMENT
+
+• Property Inventory
+• Smart Property Matching
+• Interactive Plot Explorer
+• Site Visits
+• Property Comparisons
+
+TRANSACTIONS
+
+• Deals & Negotiations
+• Payments & Installments
+• Commissions
+• Property Transfers
+
+TEAM & GROWTH
+
+• Team Management
+• Agent Performance
+• Marketing Analytics
+• Communication Centre
+• Automation Centre
+
+ADMINISTRATION
+
+• Reports
+• Document Centre
+• Activity History
+• Notifications
+• Settings
+
+A persistent top navigation bar should contain:
+
+• Global search
+• Breadcrumbs
+• Quick Add
+• Notification centre
+• Current date and Karachi time
+• Theme switcher
+• User profile
+• Role switcher
+• Divine Intelligence assistant
+
+Every navigation item must lead to a complete, meaningful and functional interface.
+
+══════════════════════════════════════════════
+
+06 — EXECUTIVE DASHBOARD
+
+This is the most important visual screen.
+
+The first dashboard impression must immediately communicate quality, authority and complete business visibility.
+
+Create a personalized executive welcome section.
+
+Good Morning, Abuzar.
+
+Your business at a glance.
+
+Change the greeting dynamically according to the actual time in Pakistan.
+
+Create a sophisticated executive banner featuring an abstract architectural rendering of a premium DHA-inspired development.
+
+Use subtle animated gold boundaries, dark architectural surfaces and restrained perspective movement.
+
+Include today's business summary and priority actions within this section.
+
+The main dashboard must display:
+
+• Total active leads
+• New enquiries today
+• Hot leads
+• Available inventory
+• Scheduled visits
+• Active negotiations
+• Closed deals
+• Total transaction value
+• Agency commission earned
+• Outstanding commission
+
+Each statistic must contain a meaningful icon, animated number, comparison with a previous period and clickable drill-down.
+
+Create interactive charts for:
+
+• Monthly sales performance
+• Agency revenue
+• Lead conversion funnel
+• Lead acquisition sources
+• Property inventory distribution
+• Phase-wise demand
+• Agent performance
+• Monthly site visits
+
+Provide working filters for today, last 7 days, last 30 days, this month, previous month and custom dates.
+
+Add an executive section called:
+
+REQUIRES YOUR ATTENTION
+
+Display actionable information such as:
+
+• Unassigned leads
+• Overdue follow-ups
+• Hot buyers awaiting contact
+• Pending site visits
+• Expiring reservations
+• Pending token approvals
+• Outstanding payments
+• Commission approvals
+• Properties requiring availability verification
+
+Clicking any item must open the corresponding filtered records.
+
+Include a live activity feed with real-time updates from actions performed inside the application.
+
+All dashboard statistics must be calculated from the application database.
+
+══════════════════════════════════════════════
+
+07 — ADVANCED LEAD MANAGEMENT
+
+Build a complete customer relationship management module.
+
+Provide table, grid and Kanban views.
+
+Every lead should have:
+
+• Lead ID
+• Full name
+• Phone number
+• WhatsApp number
+• Email
+• City
+• Country
+• Local or overseas status
+• Customer category
+• Lead source
+• Preferred area
+• DHA phase
+• Sector
+• Minimum budget
+• Maximum budget
+• Required plot size
+• Property type
+• Purchase purpose
+• Purchase timeline
+• Priority
+• Assigned agent
+• Last contact
+• Next follow-up
+• Lead status
+• Notes
+• Complete activity history
+
+Lead categories
+
+Buyer
+Seller
+Investor
+Tenant
+Property Owner
+Builder
+
+Lead sources
+
+WhatsApp
+Facebook
+Instagram
+Zameen.com
+YouTube
+Website
+Referral
+Walk-in
+Cold Calling
+Phone Enquiry
+
+Implement working actions to:
+
+• Add a lead
+• Edit a lead
+• Assign or reassign a lead
+• Archive and restore
+• Filter and sort
+• Search
+• Detect duplicate phone numbers
+• Add notes
+• Schedule callbacks
+• Record enquiries
+• Log calls
+• Schedule site visits
+• Generate property recommendations
+• Convert a lead into a deal
+
+Clicking a customer should open a sophisticated profile drawer containing:
+
+Customer overview
+Requirements
+Matched properties
+Shortlisted properties
+Communication history
+Call records
+Follow-ups
+Appointments
+Documents
+Negotiations
+Transaction history
+
+Include an interactive timeline with timestamps and responsible agents.
+
+══════════════════════════════════════════════
+
+08 — SALES PIPELINE
+
+Create a fully functional drag-and-drop sales pipeline.
+
+Stages:
+
+New Enquiry
+Contacted
+Qualified
+Property Shared
+Visit Scheduled
+Visit Completed
+Negotiation
+Token Pending
+Token Received
+Transfer Pending
+Deal Closed
+Lost
+
+Each opportunity card should display:
+
+• Customer name
+• Budget
+• Property interest
+• Agent
+• Priority
+• Days in stage
+• Next follow-up
+• Expected transaction value
+
+Animate cards smoothly between columns.
+
+Automatically update the related lead profile, activity history, pipeline totals and dashboard metrics after movements.
+
+Require appropriate information for important stage changes.
+
+A scheduled visit requires a date and time.
+
+A received token requires a recorded payment.
+
+A closed deal requires completed mandatory transaction steps.
+
+A lost lead requires a reason.
+
+Allow reopening lost leads.
+
+Provide pipeline filters by agent, date, location, budget, priority and lead source.
+
+══════════════════════════════════════════════
+
+09 — ADVANCED PROPERTY INVENTORY
+
+Build a comprehensive property inventory management system designed specifically for Pakistan's real estate industry.
+
+Make this one of the most visually impressive and useful modules.
+
+Property categories:
+
+• Residential Plot
+• Commercial Plot
+• House
+• Apartment
+• Shop
+• Office
+• Plot File
+• Farmhouse
+
+Every property must have the following fields.
+
+Basic Information
+
+• Property ID
+• Property title
+• Property category
+• Property purpose
+• Description
+• Listing date
+• Assigned agent
+• Availability status
+
+Location
+
+• City
+• Housing society
+• DHA phase
+• Sector
+• Block
+• Street number
+• Plot number
+• Map coordinates
+• Nearby landmarks
+
+Specifications
+
+• Area in Marla
+• Area in Kanal
+• Square yards
+• Street width
+• Corner property
+• Park-facing
+• Main boulevard
+• Heighted location
+• Possession status
+• Development status
+• Balloting status
+• Transfer availability
+• Outstanding dues
+
+Financial Information
+
+• Asking price
+• Owner's expected price
+• Minimum acceptable price
+• Negotiable amount
+• Price history
+• Commission arrangement
+• Payment terms
+
+Ownership Information
+
+• Owner name
+• Contact details
+• Ownership notes
+• Verification status
+• Associated documents
+
+Media
+
+• Property images
+• Video walkthrough
+• Drone footage
+• Location map
+• Marketing creatives
+
+Property availability statuses
+
+Available
+Reserved
+On Hold
+Under Negotiation
+Sold
+Rented
+Withdrawn
+Verification Required
+
+Support an elegant inventory grid, compact data table and interactive plot view.
+
+Allow advanced filtering and saved searches.
+
+Allow users to select up to four properties and generate a premium side-by-side comparison.
+
+Create printable property summaries and customer proposals.
+
+Allow adding, updating and archiving properties.
+
+Maintain an accurate record of price changes.
+
+Support duplicate detection using society, phase, sector, street and plot number.
+
+Never assume that two similar listings represent the same property without sufficient identifiers.
+
+══════════════════════════════════════════════
+
+10 — REALISTIC PROPERTY EXAMPLES
+
+Include the following property examples inspired by Divine Properties' public advertisements.
+
+Property 01
+
+DHA Phase 3
+Sector F
+1 Kanal Residential Plot
+Lake View
+PKR 2.65 Crore
+
+Property 02
+
+DHA Phase 3
+Sector K
+5 Marla Residential Plot
+Possession Ready
+PKR 1 Crore
+
+Property 03
+
+DHA Phase 3
+Sector L
+10 Marla Residential Plot
+PKR 92 Lakh
+
+Property 04
+
+DHA Phase 3
+Sector B
+Five consecutive residential plots
+PKR 3.15 Crore per plot
+
+Property 05
+
+DHA Valley
+Bougainvillea
+8 Marla Residential Plot
+PKR 55 Lakh
+
+Property 06
+
+DHA Phase 3
+Sector D
+4 Marla Commercial Plot
+PKR 2.5 Crore
+
+Property 07
+
+DHA Phase 3
+Main Boulevard 2
+4 Kanal Commercial Plot
+PKR 32 Crore
+
+Treat these as sample records based on advertised examples.
+
+All demonstration availability, ownership, legal status and transaction details are fictional.
+
+Use Pakistani currency formatting consistently.
+
+Examples:
+
+PKR 32 Lakh
+PKR 95 Lakh
+PKR 1.25 Crore
+PKR 2.65 Crore
+
+Store financial values as numeric PKR amounts.
+
+══════════════════════════════════════════════
+
+11 — DIVINE MATCH
+
+Build a premium intelligent property recommendation engine called Divine Match.
+
+Make this a signature feature of the application.
+
+When opening a buyer profile, automatically analyse requirements against the available inventory.
+
+Use weighted matching criteria.
+
+• Budget compatibility
+• DHA phase
+• Preferred sector
+• Plot size
+• Property category
+• Possession requirements
+• Investment purpose
+• Special preferences
+
+Create an actual matching algorithm.
+
+Display animated percentage match indicators from 0 to 100.
+
+Show an explanation for each property recommendation.
+
+Example:
+
+96% MATCH
+
+✓ Within customer budget
+✓ Preferred DHA phase
+✓ Exact plot size
+✓ Preferred sector
+✓ Matching investment preference
+
+Clearly label properties that exceed the budget or require a compromise.
+
+Exclude unavailable properties.
+
+Allow users to:
+
+• Shortlist properties
+• Compare properties
+• Prepare a personalised WhatsApp recommendation
+• Generate a customer-facing comparison document
+• Schedule a visit
+• Create a negotiation
+
+Automatically identify existing buyers who match newly added properties.
+
+Generate internal notifications for their assigned agents.
+
+══════════════════════════════════════════════
+
+12 — INTERACTIVE PLOT EXPLORER
+
+Create a sophisticated interactive real estate plot explorer.
+
+Use SVG, Canvas or a lightweight rendering approach to build a premium illustrative residential development layout.
+
+Include:
+
+• Numbered plots
+• Roads
+• Sector boundaries
+• Commercial areas
+• Green spaces
+• Main boulevards
+• Plot dimensions where available
+
+Allow zooming, panning, searching and selecting properties.
+
+Use different status colours for available, reserved, negotiated and sold properties.
+
+When hovering over a property, display a floating information panel with price, area and availability.
+
+When clicking a property, animate the selected plot and open its detailed property drawer.
+
+Include filters for price, area, sector, possession and availability.
+
+Add a buyer matching overlay that highlights compatible plots for a selected customer.
+
+The plot explorer must use the same property records as the inventory system.
+
+Clearly label the layout as an illustrative demo map.
+
+Do not claim official geographical boundaries or land ownership verification.
+
+══════════════════════════════════════════════
+
+13 — BUYER, SELLER AND INVESTOR MANAGEMENT
+
+Create dedicated interfaces for each customer category.
+
+BUYERS
+
+• Property requirements
+• Budget
+• Shortlisted inventory
+• Shared properties
+• Viewing history
+• Negotiations
+• Purchase readiness
+
+SELLERS
+
+• Owned properties
+• Asking prices
+• Minimum acceptable prices
+• Valuation requests
+• Offers received
+• Listing status
+• Assigned agent
+• Previous transactions
+
+INVESTORS
+
+• Investment portfolio
+• Investment preferences
+• Acquisition cost
+• Manually entered estimated current value
+• Estimated appreciation
+• Investment timeline
+• Available opportunities
+
+OVERSEAS CLIENTS
+
+• Country
+• Time zone
+• Preferred callback time
+• Virtual viewing preference
+• Local representative
+• Document progress
+
+Distinguish estimated financial performance from confirmed transaction data.
+
+Provide an elegant consolidated customer history.
+
+══════════════════════════════════════════════
+
+14 — CALLING AND FOLLOW-UP SYSTEM
+
+Create a dedicated calling workspace for the sales team.
+
+Include:
+
+• Today's call queue
+• High-priority prospects
+• New enquiries
+• Missed callbacks
+• Overdue follow-ups
+• Scheduled calls
+• Assigned tasks
+• Recent conversations
+
+Create a functional Log Call interface.
+
+Call outcomes:
+
+Connected
+Interested
+Not Interested
+Busy
+No Answer
+Callback Requested
+Wrong Number
+Meeting Booked
+Do Not Contact
+
+Record call duration, notes, customer response and next action.
+
+Automatically update the customer profile and related follow-up calendar.
+
+Never place Do Not Contact records into future outreach queues.
+
+Include internal reminders and a priority-based task management system.
+
+Build a My Day screen allowing each agent to understand exactly what requires attention.
+
+══════════════════════════════════════════════
+
+15 — SITE VISITS AND APPOINTMENTS
+
+Create an interactive appointment calendar with daily, weekly and monthly views.
+
+Allow management and agents to schedule:
+
+• Physical property visits
+• Virtual property tours
+• Office meetings
+• Investment consultations
+• Seller meetings
+• Transfer appointments
+
+Each appointment should contain the customer, assigned agent, date, time, location, relevant property and confirmation status.
+
+Provide rescheduling, cancellation, confirmation and completion actions.
+
+Prevent overlapping agent appointments.
+
+After completing a visit, collect customer feedback, interest level and next action.
+
+Automatically update the sales pipeline.
+
+Generate ready-to-copy WhatsApp confirmation and reminder messages.
+
+Include simulated internal reminders for upcoming appointments.
+
+══════════════════════════════════════════════
+
+16 — DEALS AND NEGOTIATIONS
+
+Create an advanced deal room for every active transaction.
+
+Each deal should include:
+
+• Buyer information
+• Seller information
+• Property details
+• Assigned agent
+• Original asking price
+• Buyer offer
+• Seller counteroffer
+• Negotiation history
+• Final agreed price
+• Token payment
+• Remaining balance
+• Expected transfer date
+• Commission agreement
+• Required approvals
+
+Create a beautiful chronological negotiation timeline.
+
+Allow management to record offers and counteroffers.
+
+Show the financial difference between the asking price and final agreed price.
+
+Implement approval workflows for important actions.
+
+When a token is recorded and approved, update the property reservation status.
+
+When the deal is completed, update the inventory, customer profiles, financial records, agent performance and executive dashboard.
+
+Prevent duplicate transactions for the same sold property.
+
+══════════════════════════════════════════════
+
+17 — PAYMENT AND INSTALLMENT MANAGEMENT
+
+Create a professional financial management module.
+
+Support:
+
+• Token payments
+• Advance payments
+• Partial payments
+• Installment schedules
+• Remaining payments
+• Payment deadlines
+• Outstanding balances
+• Overdue amounts
+• Commission receipts
+• Payment reversals with audit history
+
+Create a functional payment ledger.
+
+Automatically calculate the remaining balance.
+
+Generate printable demo receipts.
+
+Include payment status indicators and overdue reminders.
+
+Add configurable property transfer checklists with document status, responsible person, approval status and completion date.
+
+Never process real payments.
+
+Never represent sample documents as legally valid documentation.
+
+══════════════════════════════════════════════
+
+18 — COMMISSION MANAGEMENT
+
+Create an interactive commission calculator and financial reporting system.
+
+Support:
+
+• Buyer-side commission
+• Seller-side commission
+• Fixed commission
+• Percentage commission
+• Agency share
+• Individual agent commission
+• Multiple agent splits
+• Commission earned
+• Commission received
+• Outstanding commission
+• Agent payouts
+
+Use editable demonstration defaults.
+
+Example calculation:
+
+Final property price — PKR 9,000,000
+
+Total commission rate — 1%
+
+Gross agency commission — PKR 90,000
+
+Agent share — 40%
+
+Agent commission — PKR 36,000
+
+Net agency share — PKR 54,000
+
+The commission structure is configurable.
+
+Allow management to change default commission rates and split percentages.
+
+Validate that commission splits reconcile correctly.
+
+Preserve historical commission agreements when default settings change.
+
+Separate property transaction volume, gross commission, collected income and net agency share throughout the system.
+
+══════════════════════════════════════════════
+
+19 — TEAM MANAGEMENT AND ACCESS CONTROL
+
+Create an elegant employee and agent management system.
+
+Include the Managing Director demonstration profile for Abuzar Aneeq.
+
+Create a seven-person demonstration team using publicly listed business staff names or fictional agent profiles.
+
+All performance figures must be clearly treated as demonstration data.
+
+Provide three role-based experiences:
+
+MANAGING DIRECTOR
+
+Full management visibility, financial reports, approvals, settings and business performance.
+
+SALES MANAGER
+
+Team management, lead assignment, inventory management, follow-ups and deal supervision.
+
+SALES AGENT
+
+Assigned customers, permitted inventory, calls, appointments, follow-ups and personal performance.
+
+Create an interactive role switcher that changes the entire application's visible information and permissions.
+
+Management should be able to configure:
+
+• Who can view seller contact information
+• Who can view minimum property prices
+• Who can access financial reports
+• Who can assign leads
+• Who can approve discounts
+• Who can approve token payments
+• Who can approve commissions
+• Who can close deals
+• Who can export customer data
+
+Demonstrate permission restrictions consistently across pages, search results, exports and customer drawers.
+
+Clearly identify this as a simulated access-control experience within the demo.
+
+══════════════════════════════════════════════
+
+20 — AGENT PERFORMANCE DASHBOARD
+
+Create an impressive performance management module.
+
+Include:
+
+• Assigned leads
+• Calls made
+• Connected calls
+• Qualified customers
+• Completed follow-ups
+• Scheduled site visits
+• Completed site visits
+• Deals closed
+• Conversion rate
+• Total transaction value
+• Commission earned
+• Monthly sales targets
+• Overdue tasks
+
+Create an interactive leaderboard with selectable time periods.
+
+Allow clicking an agent to view their complete performance profile.
+
+Include animated progress indicators, weekly trends and a visual comparison between team members.
+
+Allow management to edit individual targets.
+
+Calculate performance from actual demonstration records.
+
+══════════════════════════════════════════════
+
+21 — MARKETING AND CREATIVE ANALYTICS
+
+Build a marketing performance dashboard that connects property content with real estate enquiries.
+
+Support campaigns from:
+
+Instagram
+Facebook
+YouTube
+WhatsApp
+Zameen.com
+Google Ads
+Organic content
+Referrals
+
+Each campaign should display:
+
+• Campaign name
+• Associated property
+• Creative thumbnail
+• Marketing spend
+• Views
+• Enquiries
+• Qualified customers
+• Site visits
+• Converted deals
+• Cost per lead
+• Cost per qualified lead
+• Commission attributed
+• Marketing return
+
+Build a special creative comparison feature.
+
+Example:
+
+Creative A
+DHA Property Layout Walkthrough
+
+Creative B
+DHA Location and Investment Potential
+
+Compare both creatives using enquiry quality, site visits and closed transactions.
+
+Create an interactive attribution journey showing how a particular enquiry progressed from marketing content to a completed property transaction.
+
+Use connected sample campaign data.
+
+══════════════════════════════════════════════
+
+22 — WHATSAPP AND AUTOMATION CENTRE
+
+Build a professional communication workspace.
+
+Include a WhatsApp-inspired conversation interface with customer details, message history, property suggestions and quick replies.
+
+Create realistic demonstration conversations in English and Roman Urdu.
+
+Include editable templates for:
+
+• New enquiry
+• Buyer qualification
+• Budget confirmation
+• Property recommendation
+• Site visit confirmation
+• Appointment reminder
+• Post-visit follow-up
+• Seller enquiry
+• Overseas investment consultation
+• Payment reminder
+
+Create a dedicated Automation Centre.
+
+Allow users to enable, disable and edit internal automation rules.
+
+Example workflows:
+
+New enquiry received
+→ Create lead
+→ Assign sales agent
+→ Create first follow-up task
+
+Site visit booked
+→ Update customer timeline
+→ Prepare confirmation message
+→ Schedule internal reminder
+
+Visit completed
+→ Record feedback
+→ Create follow-up task
+
+New property added
+→ Identify matching buyers
+→ Notify assigned agents
+
+Payment overdue
+→ Generate management alert
+→ Prepare reminder message
+
+Deal completed
+→ Update property status
+→ Calculate commission
+→ Update executive reports
+
+Show each automation as a visually elegant connected workflow.
+
+Include a functional activity log showing triggers, actions and execution results.
+
+All external communication must remain simulated.
+
+Provide message previews and copy-to-clipboard functionality.
+
+No automatic real-world messages, calls, emails or external submissions.
+
+══════════════════════════════════════════════
+
+23 — DIVINE INTELLIGENCE
+
+Build a sophisticated business assistant called:
+
+DIVINE INTELLIGENCE
+
+Create a premium expandable assistant panel with a subtle animated gold icon.
+
+Allow the user to ask natural language business questions.
+
+Supported examples:
+
+"Show me all available 10 Marla plots under 1 Crore."
+
+"Which customers need follow-up today?"
+
+"Show me the highest-performing agent."
+
+"How much commission is outstanding?"
+
+"Which buyers are interested in DHA Phase 3?"
+
+"Find properties for Sara Malik."
+
+"Which marketing campaign generated the most site visits?"
+
+"Show this month's business performance."
+
+"Which properties have been unsold for more than 60 days?"
+
+"Summarize today's sales activity."
+
+Implement functional local intent matching and database queries for these questions.
+
+Display real application results using clickable records, charts, property cards and customer recommendations.
+
+Provide smart suggested questions.
+
+Never fabricate results or display invented financial information.
+
+Use a discreet Demo Mode indicator.
+
+Keep the architecture ready for a future real AI integration.
+
+══════════════════════════════════════════════
+
+24 — FULLY CUSTOMIZABLE BUSINESS SETTINGS
+
+This module is extremely important.
+
+The company has not finalized its internal operating rules.
+
+Therefore, all demonstration business rules should be editable from the management settings.
+
+Create settings for:
+
+GENERAL
+
+• Company details
+• Original logo
+• Office address
+• Business hours
+• Currency
+• Time zone
+• Light and dark mode
+
+LEAD ASSIGNMENT
+
+• Manual assignment
+• Round-robin assignment
+• Lead distribution rules
+• Default follow-up time
+• Lead priority rules
+
+PROPERTY MANAGEMENT
+
+• Property categories
+• DHA phases and sectors
+• Inventory statuses
+• Reservation duration
+• Verification reminders
+
+FINANCE
+
+• Default commission rate
+• Agent commission split
+• Agency share
+• Payment reminders
+• Token approval requirements
+• Financial permissions
+
+TEAM PERMISSIONS
+
+• Role permissions
+• Customer visibility
+• Seller privacy
+• Inventory access
+• Financial access
+• Export permissions
+
+AUTOMATION
+
+• Trigger settings
+• Reminder intervals
+• WhatsApp templates
+• Follow-up frequency
+• Internal notifications
+
+DEMONSTRATION
+
+• Replay introduction
+• Reset presentation scenario
+• Reset all sample data
+• Backup and restore data
+
+Every editable setting should actually change the relevant application behaviour.
+
+Use conservative demonstration defaults and allow management to adjust them.
+
+══════════════════════════════════════════════
+
+25 — PREMIUM MOTION DESIGN
+
+Animation quality is a major requirement.
+
+Use Motion for React or another reliable animation library.
+
+Implement:
+
+• Cinematic brand entrance
+• Animated architectural blueprint
+• Smooth page transitions
+• Animated navigation indicators
+• Staggered content entrances
+• Financial number counters
+• Animated chart drawing
+• Elegant modal transitions
+• Fluid profile drawers
+• Animated filter selections
+• Property card hover states
+• Interactive plot highlighting
+• Smooth drag-and-drop pipeline cards
+• Intelligent matching animations
+• Progress ring animations
+• Animated task completion
+• Refined notification transitions
+• Subtle successful transaction celebration
+• Smooth theme switching
+• Beautiful loading skeletons
+
+Use efficient transform and opacity animations.
+
+Routine interactions should take approximately 150–300 milliseconds.
+
+Major transitions should take approximately 400–700 milliseconds.
+
+Keep visual feedback immediate.
+
+Maintain smooth performance while navigating large property inventories.
+
+Avoid excessive motion, constant floating, unnecessary rotating objects and distracting particle effects.
+
+The motion should reinforce the business experience.
+
+══════════════════════════════════════════════
+
+26 — REALISTIC DEMONSTRATION DATABASE
+
+Generate a complete relational sample database.
+
+Include approximately:
+
+• 255 properties
+• 150 customer leads
+• 35 property owners
+• 20 investors
+• 7 employee profiles
+• 30 appointments
+• 20 active negotiations
+• 12 completed transactions
+• 15 marketing campaigns
+• 100+ call activities
+• 40+ follow-up tasks
+• Payment records
+• Commission records
+• Sample documents
+• Internal notifications
+• Communication histories
+
+Use realistic Pakistani names and property details.
+
+Use fictional or masked customer contact information.
+
+Approximately 90–95% of the property inventory should consist of plots.
+
+Generate dates relative to the current date using Asia/Karachi time.
+
+Keep all sample data internally consistent.
+
+Every lead, property, customer, payment, employee, appointment and deal must be connected through unique IDs.
+
+Never generate random statistics independently on each page.
+
+When an agent adds or edits a record, all relevant screens must reflect the updated information immediately.
+
+Display a discreet Sample Data indicator.
+
+══════════════════════════════════════════════
+
+27 — TECHNICAL IMPLEMENTATION AND STORAGE
+
+Use:
+
+React
+TypeScript
+Tailwind CSS
+Lucide React
+Motion for React
+Recharts
+A reliable drag-and-drop library
+IndexedDB or equivalent persistent browser storage
+
+Create a maintainable component architecture.
+
+Separate:
+
+• Application state
+• Business logic
+• Database operations
+• UI components
+• Financial calculations
+• Matching algorithms
+• Access permissions
+• Automation rules
+
+All application changes must persist after refreshing the browser on the same device.
+
+Seed the demonstration data only on initial installation.
+
+Never overwrite saved changes on every refresh.
+
+Provide:
+
+• Create, edit, archive and restore functionality
+• Working forms
+• Input validation
+• Search and filtering
+• Sorting and pagination
+• Error handling
+• Confirmation dialogs
+• Toast notifications
+• CSV export
+• Printable reports
+• Local data backup and restoration
+• Persistent theme preferences
+• Demo reset with confirmation
+
+No API keys, paid APIs, external database or live integrations should be required to run the demonstration.
+
+The application must launch successfully in the Google AI Studio preview environment.
+
+Keep the application architecture ready for future authentication and cloud database integration.
+
+══════════════════════════════════════════════
+
+28 — MOBILE AND TABLET EXPERIENCE
+
+Create a fully responsive application.
+
+Desktop should provide the complete executive and operational experience.
+
+Tablet should provide efficient touch-friendly business management.
+
+Mobile should be optimized for sales agents working in the field.
+
+Include:
+
+• Mobile navigation
+• Quick lead creation
+• Call logging
+• Property search
+• Property sharing previews
+• Site visit management
+• Customer activity timeline
+• Touch-friendly filters
+• Responsive financial summaries
+• Accessible drawers
+
+Test layouts at 1440px, 1280px, 1024px, 768px and 390px.
+
+Prevent overlapping elements, clipped text, inaccessible controls, broken charts and unnecessary horizontal scrolling.
+
+══════════════════════════════════════════════
+
+29 — SPECIAL CLIENT PRESENTATION MODE
+
+Create a discreet presentation mode accessible from the profile menu.
+
+This feature will be used during a live business meeting.
+
+Include an interactive guided demonstration called:
+
+FROM ENQUIRY TO CLOSED DEAL
+
+Prepare the following example customer.
+
+Customer Name
+Sara Malik
+
+Lead Source
+Instagram Reel
+
+Maximum Budget
+PKR 95 Lakh
+
+Requirement
+10 Marla Residential Plot
+
+Preferred Location
+DHA Phase 3, Sector L
+
+Purpose
+Investment
+
+Possession
+Flexible
+
+Create a complete demonstration journey.
