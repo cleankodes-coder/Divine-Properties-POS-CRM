@@ -220,12 +220,181 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
   const roles: UserRole[] = ['Managing Director', 'Sales Manager', 'Sales Agent'];
   const isPrivacy = db.settings.privacyMode;
   const isReduced = motionTier === 'reduced';
+  const shortRole =
+    currentRole === 'Managing Director'
+      ? 'MD'
+      : currentRole === 'Sales Manager'
+      ? 'Manager'
+      : 'Agent';
+
+  const renderSearchResultsBody = () => {
+    if (
+      searchResults.parties.length === 0 &&
+      searchResults.vouchers.length === 0 &&
+      searchResults.leads.length === 0 &&
+      searchResults.properties.length === 0 &&
+      searchResults.deals.length === 0
+    ) {
+      return <div className="p-4 text-xs text-[#787570] text-center">No matching records found.</div>;
+    }
+    return (
+      <div className="p-2 space-y-2">
+        {searchResults.parties.length > 0 && (
+          <div>
+            <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
+              PARTY KHATA
+            </div>
+            {searchResults.parties.map((party) => (
+              <button
+                key={party.id}
+                onClick={() => {
+                  setSelectedPartyId(party.id);
+                  setActiveNav('party-khata');
+                  setSearchOpen(false);
+                  setSearchQuery('');
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-[#111111] dark:text-[#F4F2EC]">
+                    {party.name}
+                  </div>
+                  <div className="text-[11px] text-[#787570]">
+                    {party.partyType} · {party.phone}
+                  </div>
+                </div>
+                <span className="text-[11px] text-[#A88624] dark:text-[#CAA733] font-medium">
+                  Open Khata
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {searchResults.vouchers.length > 0 && (
+          <div>
+            <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
+              ROZNAMCHA VOUCHERS
+            </div>
+            {searchResults.vouchers.map((v) => (
+              <button
+                key={v.id}
+                onClick={() => {
+                  setActiveNav('roznamcha');
+                  setSearchOpen(false);
+                  setSearchQuery('');
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
+              >
+                <div className="min-w-0 pr-2">
+                  <div className="text-xs font-semibold truncate">
+                    {v.voucherNo} · {v.type}
+                  </div>
+                  <div className="text-[11px] text-[#787570] truncate">{v.description}</div>
+                </div>
+                <span className="text-[11px] font-mono-num shrink-0">
+                  {isPrivacy ? 'PKR •••' : formatPKR(v.amount)}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {searchResults.leads.length > 0 && (
+          <div>
+            <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
+              CUSTOMERS &amp; LEADS
+            </div>
+            {searchResults.leads.map((lead) => (
+              <button
+                key={lead.id}
+                onClick={() => {
+                  setSelectedLeadId(lead.id);
+                  setSearchOpen(false);
+                  setSearchQuery('');
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-[#111111] dark:text-[#F4F2EC]">
+                    {lead.fullName}
+                  </div>
+                  <div className="text-[11px] text-[#787570]">
+                    {lead.category} · {lead.preferredPhase} · {lead.requiredPlotSize}
+                  </div>
+                </div>
+                <span className="text-[11px] font-mono-num text-[#A88624] dark:text-[#CAA733]">
+                  {isPrivacy ? 'PKR •••' : formatPKR(lead.maxBudget)}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {searchResults.properties.length > 0 && (
+          <div>
+            <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
+              PROPERTY INVENTORY
+            </div>
+            {searchResults.properties.map((prop) => (
+              <button
+                key={prop.id}
+                onClick={() => {
+                  setSelectedPropertyId(prop.id);
+                  setSearchOpen(false);
+                  setSearchQuery('');
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-[#111111] dark:text-[#F4F2EC]">
+                    {prop.title}
+                  </div>
+                  <div className="text-[11px] text-[#787570]">
+                    {prop.id} · Plot #{prop.plotNumber} · {prop.status}
+                  </div>
+                </div>
+                <span className="text-[11px] font-mono-num text-[#A88624] dark:text-[#CAA733]">
+                  {isPrivacy ? 'PKR •••' : formatPKR(prop.askingPrice)}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {searchResults.deals.length > 0 && (
+          <div>
+            <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
+              DEALS
+            </div>
+            {searchResults.deals.map((deal) => (
+              <button
+                key={deal.id}
+                onClick={() => {
+                  setSelectedDealId(deal.id);
+                  setActiveNav('deals');
+                  setSearchOpen(false);
+                  setSearchQuery('');
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
+              >
+                <span className="text-xs font-semibold">{deal.id}</span>
+                <span className="text-[11px] font-mono-num">
+                  {isPrivacy ? 'PKR •••' : formatPKR(deal.finalAgreedPrice)}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#141416]/95 backdrop-blur-sm border-b border-[#E8E4DA] dark:border-white/10 px-4 lg:px-6 py-2.5 no-print">
-      <div className="flex items-center justify-between gap-3">
-        {/* Left: Mobile Menu + Segmented Workspace Switcher + Breadcrumb */}
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+    <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#141416]/95 backdrop-blur-sm border-b border-[#E8E4DA] dark:border-white/10 px-3 sm:px-4 lg:px-6 py-2.5 no-print">
+      <div className="flex items-center justify-between gap-2.5 lg:gap-3">
+        {/* Left: Mobile Menu + Segmented Workspace Switcher (Never shrinks or overlaps) */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {!accountingFullscreen && (
             <button
               onClick={onOpenMobileMenu}
@@ -283,207 +452,95 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
                 />
               )}
               <Wallet className="relative z-10 w-3.5 h-3.5 shrink-0" />
-              <span className="relative z-10">Hisaab Kitaab</span>
+              <span className="relative z-10">
+                Hisaab<span className="hidden sm:inline"> Kitaab</span>
+              </span>
             </button>
-          </div>
-
-          <div className="hidden xl:flex items-center gap-2 text-xs min-w-0 pl-1">
-            <span className="text-[#787570] whitespace-nowrap">{crumb.group}</span>
-            <span className="text-[#787570]">/</span>
-            <span className="font-semibold text-[#111111] dark:text-[#F4F2EC] truncate">{crumb.label}</span>
           </div>
         </div>
 
-        {/* Center: Global Search */}
-        <div ref={searchRef} className="relative flex-1 max-w-sm hidden md:block">
-          <div className="relative flex items-center">
-            <Search className="w-4 h-4 text-[#787570] absolute left-3 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onFocus={() => setSearchOpen(true)}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setSearchOpen(true);
-              }}
-              placeholder={
-                activeWorkspace === 'hisaab'
-                  ? 'Search parties, vouchers, Khata...'
-                  : 'Search leads, plots, deals...'
-              }
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-[#F8F7F4] dark:bg-[#1E1E22] border border-[#E8E4DA] dark:border-white/10 text-[#111111] dark:text-[#F4F2EC] placeholder:text-[#787570] focus:outline-none focus:border-[#CAA733]"
-            />
-          </div>
-
-          <MotionDropdown
-            open={Boolean(searchOpen && searchQuery.trim())}
-            tier={motionTier}
-            className="absolute left-0 right-0 mt-2 bg-white dark:bg-[#1A1A1D] border border-[#E8E4DA] dark:border-white/10 rounded-2xl shadow-xl overflow-hidden z-50 max-h-[420px] overflow-y-auto"
+        {/* Center: Global Search (Inline >= 1280px with guaranteed min-width, popover trigger < 1280px) */}
+        <div
+          ref={searchRef}
+          className="relative shrink-0 xl:shrink xl:flex-1 xl:min-w-[175px] xl:max-w-xs"
+        >
+          {/* Compact Search Trigger below xl */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen((prev) => !prev)}
+            className="xl:hidden p-2 rounded-xl border border-[#E8E4DA] dark:border-white/10 text-[#111111] dark:text-[#F4F2EC] hover:bg-[#F8F7F4] dark:hover:bg-white/5 cursor-pointer"
+            title={`Search ${crumb.label}`}
+            aria-label="Search records"
           >
-            {searchResults.parties.length === 0 &&
-            searchResults.vouchers.length === 0 &&
-            searchResults.leads.length === 0 &&
-            searchResults.properties.length === 0 &&
-            searchResults.deals.length === 0 ? (
-              <div className="p-4 text-xs text-[#787570] text-center">No matching records found.</div>
-            ) : (
-              <div className="p-2 space-y-2">
-                {searchResults.parties.length > 0 && (
-                  <div>
-                    <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
-                      PARTY KHATA
-                    </div>
-                    {searchResults.parties.map((party) => (
-                      <button
-                        key={party.id}
-                        onClick={() => {
-                          setSelectedPartyId(party.id);
-                          setActiveNav('party-khata');
-                          setSearchOpen(false);
-                          setSearchQuery('');
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
-                      >
-                        <div>
-                          <div className="text-xs font-semibold text-[#111111] dark:text-[#F4F2EC]">
-                            {party.name}
-                          </div>
-                          <div className="text-[11px] text-[#787570]">
-                            {party.partyType} · {party.phone}
-                          </div>
-                        </div>
-                        <span className="text-[11px] text-[#A88624] dark:text-[#CAA733] font-medium">
-                          Open Khata
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+            <Search className="w-4 h-4" />
+          </button>
 
-                {searchResults.vouchers.length > 0 && (
-                  <div>
-                    <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
-                      ROZNAMCHA VOUCHERS
-                    </div>
-                    {searchResults.vouchers.map((v) => (
-                      <button
-                        key={v.id}
-                        onClick={() => {
-                          setActiveNav('roznamcha');
-                          setSearchOpen(false);
-                          setSearchQuery('');
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
-                      >
-                        <div className="min-w-0 pr-2">
-                          <div className="text-xs font-semibold truncate">
-                            {v.voucherNo} · {v.type}
-                          </div>
-                          <div className="text-[11px] text-[#787570] truncate">{v.description}</div>
-                        </div>
-                        <span className="text-[11px] font-mono-num shrink-0">
-                          {isPrivacy ? 'PKR •••' : formatPKR(v.amount)}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {searchResults.leads.length > 0 && (
-                  <div>
-                    <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
-                      CUSTOMERS &amp; LEADS
-                    </div>
-                    {searchResults.leads.map((lead) => (
-                      <button
-                        key={lead.id}
-                        onClick={() => {
-                          setSelectedLeadId(lead.id);
-                          setSearchOpen(false);
-                          setSearchQuery('');
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
-                      >
-                        <div>
-                          <div className="text-xs font-semibold text-[#111111] dark:text-[#F4F2EC]">
-                            {lead.fullName}
-                          </div>
-                          <div className="text-[11px] text-[#787570]">
-                            {lead.category} · {lead.preferredPhase} · {lead.requiredPlotSize}
-                          </div>
-                        </div>
-                        <span className="text-[11px] font-mono-num text-[#A88624] dark:text-[#CAA733]">
-                          {isPrivacy ? 'PKR •••' : formatPKR(lead.maxBudget)}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {searchResults.properties.length > 0 && (
-                  <div>
-                    <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
-                      PROPERTY INVENTORY
-                    </div>
-                    {searchResults.properties.map((prop) => (
-                      <button
-                        key={prop.id}
-                        onClick={() => {
-                          setSelectedPropertyId(prop.id);
-                          setSearchOpen(false);
-                          setSearchQuery('');
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
-                      >
-                        <div>
-                          <div className="text-xs font-semibold text-[#111111] dark:text-[#F4F2EC]">
-                            {prop.title}
-                          </div>
-                          <div className="text-[11px] text-[#787570]">
-                            {prop.id} · Plot #{prop.plotNumber} · {prop.status}
-                          </div>
-                        </div>
-                        <span className="text-[11px] font-mono-num text-[#A88624] dark:text-[#CAA733]">
-                          {isPrivacy ? 'PKR •••' : formatPKR(prop.askingPrice)}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {searchResults.deals.length > 0 && (
-                  <div>
-                    <div className="px-2 py-1 text-[10px] font-semibold tracking-wider text-[#787570]">
-                      DEALS
-                    </div>
-                    {searchResults.deals.map((deal) => (
-                      <button
-                        key={deal.id}
-                        onClick={() => {
-                          setSelectedDealId(deal.id);
-                          setActiveNav('deals');
-                          setSearchOpen(false);
-                          setSearchQuery('');
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F8F7F4] dark:hover:bg-white/5 text-left cursor-pointer"
-                      >
-                        <span className="text-xs font-semibold">{deal.id}</span>
-                        <span className="text-[11px] font-mono-num">
-                          {isPrivacy ? 'PKR •••' : formatPKR(deal.finalAgreedPrice)}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+          {/* Popover Search on < xl */}
+          <MotionDropdown
+            open={searchOpen}
+            tier={motionTier}
+            className="xl:hidden fixed left-3 right-3 sm:absolute sm:left-0 sm:right-auto sm:w-96 mt-2 bg-white dark:bg-[#1A1A1D] border border-[#E8E4DA] dark:border-white/10 rounded-2xl shadow-xl overflow-hidden z-50"
+          >
+            <div className="p-2.5 border-b border-[#E8E4DA] dark:border-white/10">
+              <div className="relative flex items-center">
+                <Search className="w-4 h-4 text-[#787570] absolute left-3 pointer-events-none" />
+                <input
+                  type="text"
+                  autoFocus
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    activeWorkspace === 'hisaab'
+                      ? 'Search parties, vouchers, Khata...'
+                      : 'Search leads, plots, deals...'
+                  }
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#F8F7F4] dark:bg-[#1E1E22] border border-[#E8E4DA] dark:border-white/10 text-[#111111] dark:text-[#F4F2EC] placeholder:text-[#787570] focus:outline-none focus:border-[#CAA733]"
+                />
               </div>
+            </div>
+            {searchQuery.trim() && (
+              <div className="max-h-80 overflow-y-auto">{renderSearchResultsBody()}</div>
             )}
           </MotionDropdown>
+
+          {/* Inline Search Input on xl+ */}
+          <div className="hidden xl:block relative">
+            <div className="relative flex items-center">
+              <Search className="w-4 h-4 text-[#787570] absolute left-3 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onFocus={() => setSearchOpen(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchOpen(true);
+                }}
+                placeholder={
+                  activeWorkspace === 'hisaab'
+                    ? 'Search parties, vouchers, Khata...'
+                    : 'Search leads, plots, deals...'
+                }
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-[#F8F7F4] dark:bg-[#1E1E22] border border-[#E8E4DA] dark:border-white/10 text-[#111111] dark:text-[#F4F2EC] placeholder:text-[#787570] focus:outline-none focus:border-[#CAA733]"
+              />
+            </div>
+
+            <MotionDropdown
+              open={Boolean(searchOpen && searchQuery.trim())}
+              tier={motionTier}
+              className="absolute left-0 right-0 min-w-[300px] mt-2 bg-white dark:bg-[#1A1A1D] border border-[#E8E4DA] dark:border-white/10 rounded-2xl shadow-xl overflow-hidden z-50 max-h-[420px] overflow-y-auto"
+            >
+              {renderSearchResultsBody()}
+            </MotionDropdown>
+          </div>
         </div>
 
         {/* Right: Actions & Controls */}
         <div ref={actionsRef} className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Karachi Clock */}
-          <div className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#F8F7F4] dark:bg-[#1E1E22] border border-[#E8E4DA] dark:border-white/10 text-[11px] text-[#787570] dark:text-[#D6D2C9] whitespace-nowrap shrink-0">
+          {/* Karachi Clock (shown on spacious ultrawide viewports to avoid header crowding) */}
+          <div
+            className="hidden min-[1680px]:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#F8F7F4] dark:bg-[#1E1E22] border border-[#E8E4DA] dark:border-white/10 text-[11px] text-[#787570] dark:text-[#D6D2C9] whitespace-nowrap shrink-0"
+            title={karachiClock}
+          >
             <Clock className="w-3.5 h-3.5 text-[#CAA733]" />
             <span className="tabular-nums">{karachiClock} PKT</span>
           </div>
@@ -492,7 +549,7 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
           {activeWorkspace === 'hisaab' ? (
             <button
               onClick={() => openNayiEntry()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#CAA733] hover:bg-[#b8962a] text-[#111111] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#CAA733] hover:bg-[#b8962a] text-[#111111] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
               title="New Financial Entry (+ Nayi Entry)"
             >
               <PlusCircle className="w-3.5 h-3.5" />
@@ -507,7 +564,7 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
                   setRoleOpen(false);
                   setProfileOpen(false);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#CAA733] hover:bg-[#b8962a] text-[#111111] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#CAA733] hover:bg-[#b8962a] text-[#111111] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                 title="CRM Quick Actions"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -560,13 +617,13 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
 
           {/* Privacy Toggle & Display Controls inside Hisaab Kitaab */}
           {activeWorkspace === 'hisaab' && (
-            <>
+            <div className="hidden sm:flex items-center p-0.5 rounded-xl bg-[#F8F7F4] dark:bg-[#1E1E22] border border-[#E8E4DA] dark:border-white/10 shrink-0">
               <button
                 onClick={togglePrivacyMode}
-                className={`p-2 rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                   isPrivacy
-                    ? 'bg-[#111111] text-[#CAA733] border-[#CAA733]'
-                    : 'border-[#E8E4DA] dark:border-white/10 text-[#111111] dark:text-[#F4F2EC] hover:bg-[#F8F7F4] dark:hover:bg-white/5'
+                    ? 'bg-[#111111] text-[#CAA733]'
+                    : 'text-[#111111] dark:text-[#F4F2EC] hover:bg-white dark:hover:bg-white/10'
                 }`}
                 title={isPrivacy ? 'Show Monetary Values (Privacy Off)' : 'Hide Monetary Values (Privacy On)'}
                 aria-label="Toggle privacy eye mode"
@@ -576,35 +633,40 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
 
               <button
                 onClick={toggleNumberDisplayMode}
-                className="hidden xl:flex items-center px-2.5 py-1.5 rounded-xl border border-[#E8E4DA] dark:border-white/10 hover:border-[#CAA733] text-[11px] font-mono-num font-semibold cursor-pointer whitespace-nowrap shrink-0"
+                className="hidden lg:flex items-center px-2 py-1 rounded-lg hover:bg-white dark:hover:bg-white/10 text-[11px] font-mono-num font-semibold cursor-pointer whitespace-nowrap shrink-0"
                 title="Toggle Compact (Lakh/Crore) vs Exact PKR Figures"
               >
-                {db.settings.numberDisplayMode === 'exact' ? 'Exact PKR' : 'Lakh / Cr'}
+                <span className="hidden 2xl:inline">
+                  {db.settings.numberDisplayMode === 'exact' ? 'Exact PKR' : 'Lakh / Cr'}
+                </span>
+                <span className="2xl:hidden">
+                  {db.settings.numberDisplayMode === 'exact' ? 'PKR' : 'L/Cr'}
+                </span>
               </button>
 
               <button
                 onClick={toggleAccountingFullscreen}
-                className={`hidden sm:inline-flex p-2 rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                   accountingFullscreen
-                    ? 'bg-[#CAA733] text-[#111111] border-[#CAA733]'
-                    : 'border-[#E8E4DA] dark:border-white/10 text-[#111111] dark:text-[#F4F2EC] hover:bg-[#F8F7F4] dark:hover:bg-white/5'
+                    ? 'bg-[#CAA733] text-[#111111]'
+                    : 'text-[#111111] dark:text-[#F4F2EC] hover:bg-white dark:hover:bg-white/10'
                 }`}
                 title={accountingFullscreen ? 'Exit Full-Screen Accounting Mode' : 'Distraction-Free Full-Screen Mode'}
                 aria-label="Toggle fullscreen accounting mode"
               >
                 {accountingFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
               </button>
-            </>
+            </div>
           )}
 
           {/* Divine Intelligence */}
           <button
             onClick={() => setIntelligenceOpen(true)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#111111] dark:bg-[#242428] text-[#F2E7C2] border border-[#CAA733]/40 hover:border-[#CAA733] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#111111] dark:bg-[#242428] text-[#F2E7C2] border border-[#CAA733]/40 hover:border-[#CAA733] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             title="Open Divine Intelligence Assistant"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#CAA733]" />
-            <span className="hidden lg:inline">Intelligence</span>
+            <span className="hidden 2xl:inline">Intelligence</span>
           </button>
 
           {/* Theme Switcher */}
@@ -696,10 +758,11 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
                 setProfileOpen(false);
               }}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E8E4DA] dark:border-white/10 text-xs font-medium hover:bg-[#F8F7F4] dark:hover:bg-white/5 whitespace-nowrap shrink-0 cursor-pointer"
-              title="Simulated Role Access Switcher"
+              title={`Simulated Access Role: ${currentRole}`}
             >
               <Shield className="w-3.5 h-3.5 text-[#CAA733]" />
-              <span className="hidden xl:inline">{currentRole}</span>
+              <span className="hidden 2xl:inline">{currentRole}</span>
+              <span className="2xl:hidden">{shortRole}</span>
               <ChevronDown className="w-3 h-3 text-[#787570]" />
             </button>
             <MotionDropdown
@@ -745,7 +808,7 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
                 setNotifOpen(false);
                 setRoleOpen(false);
               }}
-              className="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-xl border border-[#E8E4DA] dark:border-white/10 hover:bg-[#F8F7F4] dark:hover:bg-white/5 cursor-pointer shrink-0"
+              className="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-xl border border-[#E8E4DA] dark:border-white/10 hover:bg-[#F8F7F4] dark:hover:bg-white/5 cursor-pointer shrink-0"
             >
               <div className="w-7 h-7 rounded-lg bg-[#111111] text-[#CAA733] text-xs font-bold flex items-center justify-center shrink-0">
                 {currentUser.name
@@ -754,9 +817,11 @@ export function TopBar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
                   .join('')
                   .slice(0, 2)}
               </div>
-              <div className="hidden sm:block text-left">
-                <div className="text-xs font-semibold leading-tight whitespace-nowrap">{currentUser.name}</div>
-                <div className="text-[10px] text-[#787570] leading-tight whitespace-nowrap">{currentRole}</div>
+              <div className="hidden lg:block text-left">
+                <div className="text-xs font-semibold leading-tight whitespace-nowrap">
+                  {currentUser.name.split(' ')[0]}
+                  <span className="hidden 2xl:inline"> {currentUser.name.split(' ').slice(1).join(' ')}</span>
+                </div>
               </div>
               <ChevronDown className="w-3 h-3 text-[#787570]" />
             </button>
